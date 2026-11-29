@@ -21,6 +21,8 @@ await runBars({
     }
     if (closes.length <= LOOKBACK) return [];
 
+    // A 0.3% ten-bar move is well above the round-trip cost of a small lot.
+    // Compare integer prices so the replay stays deterministic bar by bar.
     const past = closes[closes.length - 1 - LOOKBACK];
     const drift = (close - past) * 1000n;
     const threshold = 3n * past;
